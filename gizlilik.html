@@ -27,12 +27,13 @@ verileri silinir.</p>
 <li>Drive yedeği isteğe bağlıdır; sen açıp Google hesabını bağlamadıkça Google hesabına erişilmez.</li>
 <li>Açıldığında uygulama yalnız <code>https://www.googleapis.com/auth/drive.appdata</code> iznini ister. Bu izinle yalnız kendi gizli
 uygulama klasörünü görür; Drive'daki başka dosyalarını göremez, okuyamaz, değiştiremez.</li>
-<li>Bu klasöre yedek dosyaları yazılır: mesajların (seçersen MMS ekleri de), uygulama ayarların ve işaretlerin. Amaç yalnız yedeklemek
+<li>Bu klasöre yedek dosyaları yazılır: mesajların (seçersen MMS ekleri de), uygulama ayarların ve işaretlerin; uygulamaya
+girdiğin parola ve anahtarlar da (yapay zekâ API anahtarı, iletme ve web arayüzü bilgileri), yeniden kurulumda yeniden girmen gerekmesin diye. Amaç yalnız yedeklemek
 ve uygulamayı yeniden kurduğunda ya da telefon değiştirdiğinde bunları geri yüklemektir. En eski yedekler, ayarda seçtiğin sayıyı
 aşınca silinir.</li>
 <li>Dosya telefondan çıkmadan önce senin belirlediğin yedek parolasıyla şifrelenir (AES-256-GCM). Otomatik yedek sen yokken
-çalışabilsin diye parola telefonda, telefonun güvenli anahtar deposuyla şifreli saklanır; hiçbir yere gönderilmez. Unutulursa yedek
-başka telefonda açılamaz.</li>
+çalışabilsin diye parola telefonda, telefonun güvenli anahtar deposuyla şifreli saklanır; düz hâliyle hiçbir yere gönderilmez (yedeğin içinde yalnız
+kendisiyle şifrelenmiş olarak bulunur). Unutulursa yedek başka telefonda açılamaz.</li>
 <li>Google hesabından alınan veriler ve erişim belirteçleri geliştiriciye, reklam ağlarına ya da başka bir üçüncü tarafa aktarılmaz,
 satılmaz; reklam için ya da yapay zekâ modeli eğitmek için kullanılmaz. Erişim belirteçleri hiçbir yapay zekâ sağlayıcısına
 gönderilmez.</li>
@@ -90,12 +91,13 @@ app is uninstalled.</p>
 <li>Drive backup is optional; the app does not access a Google account unless you turn it on and connect your account.</li>
 <li>When it is on, the app requests only the <code>https://www.googleapis.com/auth/drive.appdata</code> scope. With it the app can see
 only its own hidden app data folder; it cannot see, read or change any other file in your Drive.</li>
-<li>Backup files are written to that folder: your messages (MMS attachments too if you choose), app settings and marks. The sole
+<li>Backup files are written to that folder: your messages (MMS attachments too if you choose), app settings and marks, and the passwords and keys
+you entered in the app (AI API key, forwarding and web interface details) so you do not have to enter them again after a reinstall. The sole
 purpose is backup and restoring them when you reinstall the app or change phones. The oldest backups are deleted once the number you
 choose in settings is exceeded.</li>
 <li>The file is encrypted on the phone with a backup passphrase you choose (AES-256-GCM) before it leaves the phone. So that automatic
 backup can run while you are away, the passphrase is stored on the phone, encrypted with the phone's secure key store; it is never
-sent anywhere. If it is forgotten, the backup cannot be opened on another phone.</li>
+sent anywhere in plain form (the backup contains it only encrypted with itself). If it is forgotten, the backup cannot be opened on another phone.</li>
 <li>Data obtained from your Google account and access tokens are not transferred or sold to the developer, to advertising networks or
 to any other third party, and are not used for advertising or to train AI models. Access tokens are never sent to any AI provider.</li>
 <li>EyZ Mesaj's use and transfer of information received from Google APIs adheres to the
